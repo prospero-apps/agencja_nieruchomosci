@@ -1,0 +1,23 @@
+{% extends 'komputery/base.html' %}
+{% block title %}Szczegóły Komputera{% endblock %}
+{% block content %}
+    <h1>Szczegóły Komputera: {{ komputer.nazwa }}</h1>
+    <p>Typ: {{ typ }}</p>
+    <p>Procesor: {{ komputer.procesor }}</p>
+    <p>RAM: {{ komputer.ram_GB }} GB</p>
+    <p>Dysk: {{ komputer.dysk_GB }} GB</p>
+    <p>Opis: {{ komputer.Opis }}</p>
+    {% if typ == 'desktop' %}
+        <p>Karta Graficzna: {{ komputer.karta_graficzna }}</p>
+        <p>Form Factor: {{ komputer.form_factor }}</p>
+    {% elif typ == 'laptop' %}
+        <p>Rozmiar: {{ komputer.rozmiar }}</p>
+        <p>Bateria: {{ komputer.bateria }}</p>
+    {% elif typ == 'server' %}
+        <p>Ilość Procesorów: {{ komputer.ilosc_procesorow }}</p>
+        <p>Ilość Portów Ethernet: {{ komputer.ilosc_portow_ethernet }}</p>
+    {% endif %}
+    <a href="{% url 'komputery:lista_komputerow' %}" class="btn btn-primary">Powrót do listy</a>
+    <a href="{% url 'komputery:edytuj_komputer' typ komputer.id %}" class="btn btn-warning">Edytuj</a>
+    <a href="{% url 'komputery:usun_komputer' typ komputer.id %}" class="btn btn-danger" onclick="return confirm('Czy na pewno chcesz usunąć ten komputer?');">Usuń</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'komputery/base.html' %}
+{% block title %}Edytuj kartę graficzną{% endblock %}
+{% block content %}
+    <h1>Edytuj kartę graficzną</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Zapisz</button>
+        <a href="{% url 'komputery:lista_kart_graficznych' %}" class="btn btn-secondary">Anuluj</a>
+    </form>
+{% endblock %}

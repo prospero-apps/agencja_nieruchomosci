@@ -1,0 +1,12 @@
+{% extends 'komputery/base.html' %}
+{% block title %}Dodaj {{ typ|title }}{% endblock %}
+{% block content %}
+    <h1>Dodaj {{ typ|title }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="typ" value="{{ typ }}">
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Dodaj {{ typ|title }}</button>
+        <a href="{% url 'komputery:lista_komputerow' %}" class="btn btn-secondary">Anuluj</a>
+    </form>
+{% endblock %}

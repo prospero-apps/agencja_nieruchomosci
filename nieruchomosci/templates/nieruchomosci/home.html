@@ -1,0 +1,20 @@
+{% extends 'komputery/base.html' %}
+{% block title %}Komputery - Witamy{% endblock %}
+{% load static %}
+{% block content %}
+    <div class="jumbotron">
+        <h1 class="display-4">Witamy!</h1>
+        <p class="lead">Zarządzaj bazą komputerów w prosty i intuicyjny sposób.</p>
+        <div class="text-center">
+            <img src="{% static 'cat.gif' %}" alt="No co? Jak to nie ma obrazka?? Yyy no to... Na nim był taki fajny kot przy laptopie... Jak naprawimy to sami przyznacie, że fajny" class="img-fluid">
+        </div>
+        <hr class="my-4">
+        
+        <div class="d-flex justify-content-between">
+            <a class="btn btn-primary btn-lg flex-grow-1 mx-1" href="{% url 'komputery:lista_komputerow' %}" role="button">Komputery</a>
+            <a class="btn btn-primary btn-lg flex-grow-1 mx-1" href="{% url 'komputery:lista_procesorow' %}" role="button">Procesory</a>
+            <a class="btn btn-primary btn-lg flex-grow-1 mx-1" href="{% url 'komputery:lista_kart_graficznych' %}" role="button">Karty Graficzne</a>
+        </div>
+    </div>
+    
+{% endblock %}

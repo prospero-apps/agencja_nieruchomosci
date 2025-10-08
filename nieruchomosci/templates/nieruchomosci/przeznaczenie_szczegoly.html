@@ -1,0 +1,13 @@
+{% extends 'komputery/base.html' %}
+{% block title %}Szczegóły karty graficznej{% endblock %}
+{% block content %}
+    <h1>Szczegóły karty graficznej</h1>
+    <ul>
+        <li>Nazwa: {{ karta_graficzna.nazwa }}</li>
+        <li>Kategoria: {{ karta_graficzna.kategoria }}</li>
+        <li>Pamieć (GB): {{ karta_graficzna.pamiec_GB }}</li>
+    </ul>
+    <a href="{% url 'komputery:lista_kart_graficznych' %}" class="btn btn-primary">Powrot</a>
+    <a href="{% url 'komputery:edytuj_karte_graficzna' karta_graficzna.id %}" class="btn btn-warning">Edytuj</a>
+    <a href="{% url 'komputery:usun_karte_graficzna' karta_graficzna.id %}" class="btn btn-danger" onclick="return confirm('Czy na pewno chcesz usunąć tę karte graficzna?');">Usuń</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'komputery/base.html' %}
+{% block title %}Szczegóły procesora{% endblock %}
+{% block content %}
+    <h1>Szczegóły procesora</h1>
+    <ul>
+        <li>Nazwa: {{ procesor.nazwa }}</li>
+        <li>Kategoria: {{ procesor.kategoria }}</li>
+        <li>Podstawka: {{ procesor.podstawka }}</li>
+        <li>Rdzenie: {{ procesor.rdzenie }}</li>
+        <li>Taktowanie MHz: {{ procesor.taktowanie_MHz }}</li>
+    </ul>
+    <a href="{% url 'komputery:lista_procesorow' %}" class="btn btn-primary">Powrot</a>
+    <a href="{% url 'komputery:edytuj_procesor' procesor.id %}" class="btn btn-warning">Edytuj</a>
+    <a href="{% url 'komputery:usun_procesor' procesor.id %}" class="btn btn-danger onclick="return confirm('Czy na pewno chcesz usunąć ten procesor?');">Usuń</a>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'komputery/base.html' %}
+{% block title %}Lista Komputerów{% endblock %}
+{% block content %}
+    <h1>Lista Komputerów</h1>
+    <div class="mb-3">
+        <a href="{% url 'komputery:dodaj_komputer' %}?typ=desktop" class="btn btn-success">Dodaj Komputer Stacjonarny</a>
+        <a href="{% url 'komputery:dodaj_komputer' %}?typ=laptop" class="btn btn-success">Dodaj Laptop</a>
+        <a href="{% url 'komputery:dodaj_komputer' %}?typ=server" class="btn btn-success">Dodaj Serwer</a>
+    </div>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Typ</th>
+                <th scope="col">Nazwa</th>
+                <th scope="col">Procesor</th>
+                <th scope="col">RAM (GB)</th>
+                <th scope="col">Dysk (GB)</th>
+                <th scope="col">Szczegóły</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th colspan="7" class="table-primary">Komputery Stacjonarne</th>
+            </tr>
+            {% for desktop in desktopy %}
+                <tr>
+                    <td>Komputer Stacjonarny</td>
+                    <td><a href="{% url 'komputery:szczegoly_komputera' 'desktop' desktop.id %}">{{ desktop.nazwa }}</a></td>
+                    <td>{{ desktop.procesor }}</td>
+                    <td>{{ desktop.ram_GB }}</td>
+                    <td>{{ desktop.dysk_GB }}</td>
+                    <td>{{ desktop.karta_graficzna }} - {{ desktop.form_factor }}</td>
+                    <td>
+                        <a href="{% url 'komputery:szczegoly_komputera' 'desktop' desktop.id %}" class="btn btn-primary btn-sm">Szczegóły</a>
+                        <a href="{% url 'komputery:edytuj_komputer' 'desktop' desktop.id %}" class="btn btn-warning btn-sm">Edytuj</a>
+                        <a href="{% url 'komputery:usun_komputer' 'desktop' desktop.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Czy na pewno chcesz usunąć ten komputer?');">Usuń</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            <tr>
+                <th colspan="7" class="table-primary">Laptopy</th>
+            </tr>
+            {% for laptop in laptopy %}
+                <tr>
+                    <td>Laptop</td>
+                    <td><a href="{% url 'komputery:szczegoly_komputera' 'laptop' laptop.id %}">{{ laptop.nazwa }}</a></td>
+                    <td>{{ laptop.procesor }}</td>
+                    <td>{{ laptop.ram_GB }}</td>
+                    <td>{{ laptop.dysk_GB }}</td>
+                    <td>{{ laptop.rozmiar }} inch - {{ laptop.bateria }} mAh</td>
+                    <td>
+                        <a href="{% url 'komputery:szczegoly_komputera' 'laptop' laptop.id %}" class="btn btn-primary btn-sm">Szczegóły</a>
+                        <a href="{% url 'komputery:edytuj_komputer' 'laptop' laptop.id %}" class="btn btn-warning btn-sm">Edytuj</a>
+                        <a href="{% url 'komputery:usun_komputer' 'laptop' laptop.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Czy na pewno chcesz usunąć ten komputer?');">Usuń</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            <tr>
+                <th colspan="7" class="table-primary">Serwery</th>
+            </tr>
+            {% for server in serwery %}
+                <tr>
+                    <td>Serwer</td>
+                    <td><a href="{% url 'komputery:szczegoly_komputera' 'server' server.id %}">{{ server.nazwa }}</a></td>
+                    <td>{{ server.ilosc_procesorow }}x {{ server.procesor }}</td>
+                    <td>{{ server.ram_GB }}</td>
+                    <td>{{ server.dysk_GB }}</td>
+                    <td>{{ server.ilosc_portow_ethernet }}x Ethernet</td>
+                    <td>
+                        <a href="{% url 'komputery:szczegoly_komputera' 'server' server.id %}" class="btn btn-primary btn-sm">Szczegóły</a>
+                        <a href="{% url 'komputery:edytuj_komputer' 'server' server.id %}" class="btn btn-warning btn-sm">Edytuj</a>
+                        <a href="{% url 'komputery:usun_komputer' 'server' server.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Czy na pewno chcesz usunąć ten komputer?');">Usuń</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
