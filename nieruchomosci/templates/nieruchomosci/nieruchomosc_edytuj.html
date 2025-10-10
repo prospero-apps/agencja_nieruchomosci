@@ -1,11 +1,11 @@
-{% extends 'komputery/base.html' %}
-{% block title %}Edytuj Komputer{% endblock %}
+{% extends 'nieruchomosci/base.html' %}
+{% block title %}Edytuj Nieruchomość{% endblock %}
 {% block content %}
-  <h1>Edytuj Komputer</h1>
+  <h1>Edytuj Nieruchomość</h1>
   <form method="post">
       {% csrf_token %}
       {{ form.as_p }}
-      <button type="submit" class="btn btn-warning">Zapisz zmiany</button>
-      <a href="{% url 'komputery:lista_komputerow' %}" class="btn btn-secondary">Anuluj</a>
+      <button type="submit" class="btn btn-warning">Zapisz</button>
+      <a href="{% url 'nieruchomosci:nieruchomosci_lista' %}" class="btn btn-secondary">Anuluj</a>
   </form>
 {% endblock %}

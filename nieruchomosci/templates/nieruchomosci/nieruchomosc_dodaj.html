@@ -1,12 +1,12 @@
-{% extends 'komputery/base.html' %}
-{% block title %}Dodaj {{ typ|title }}{% endblock %}
+{% extends 'nieruchomosci/base.html' %}
+{% block title %}Dodaj nieruchomość: {{ kategoria|upper }}{% endblock %}
 {% block content %}
-    <h1>Dodaj {{ typ|title }}</h1>
+    <h1>Dodaj nieruchomość: {{ kategoria|upper }}</h1>
     <form method="post">
         {% csrf_token %}
-        <input type="hidden" name="typ" value="{{ typ }}">
+        <input type="hidden" name="kategoria" value="{{ kategoria }}">
         {{ form.as_p }}
-        <button type="submit" class="btn btn-success">Dodaj {{ typ|title }}</button>
-        <a href="{% url 'komputery:lista_komputerow' %}" class="btn btn-secondary">Anuluj</a>
+        <button type="submit" class="btn btn-success">Dodaj {{ kategoria|upper }}</button>
+        <a href="{% url 'nieruchomosci:nieruchomosci_lista' %}" class="btn btn-secondary">Anuluj</a>
     </form>
 {% endblock %}

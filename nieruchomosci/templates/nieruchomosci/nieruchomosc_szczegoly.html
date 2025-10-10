@@ -1,23 +1,29 @@
-{% extends 'komputery/base.html' %}
-{% block title %}Szczegóły Komputera{% endblock %}
+{% extends 'nieruchomosci/base.html' %}
+{% block title %}Nieruchomość - Szczegóły{% endblock %}
 {% block content %}
-    <h1>Szczegóły Komputera: {{ komputer.nazwa }}</h1>
-    <p>Typ: {{ typ }}</p>
-    <p>Procesor: {{ komputer.procesor }}</p>
-    <p>RAM: {{ komputer.ram_GB }} GB</p>
-    <p>Dysk: {{ komputer.dysk_GB }} GB</p>
-    <p>Opis: {{ komputer.Opis }}</p>
-    {% if typ == 'desktop' %}
-        <p>Karta Graficzna: {{ komputer.karta_graficzna }}</p>
-        <p>Form Factor: {{ komputer.form_factor }}</p>
-    {% elif typ == 'laptop' %}
-        <p>Rozmiar: {{ komputer.rozmiar }}</p>
-        <p>Bateria: {{ komputer.bateria }}</p>
-    {% elif typ == 'server' %}
-        <p>Ilość Procesorów: {{ komputer.ilosc_procesorow }}</p>
-        <p>Ilość Portów Ethernet: {{ komputer.ilosc_portow_ethernet }}</p>
+    <h1>Nieruchomość - Szczegóły: {{ nieruchomosc.nazwa }}</h1>
+    <p>Typ nieruchomości: {{ nieruchomosc.typ_nieruchomosci }}</p>
+    <p>Przeznaczenie w MPZP: {{ nieruchomosc.przeznaczenie_mpzp }}</p>
+    <p>Numer działki: {{ nieruchomosc.numer_dzialki }}</p>
+    <p>Numer księgi wieczystej: {{ nieruchomosc.numer_kw }}</p>
+    <p>Powierzchnia działki: {{ nieruchomosc.powierzchnia }} m2</p>
+    <p>Opis: {{ nieruchomosc.opis }}</p>
+    {% if kategoria == 'niezabudowana' %}
+        <p>Nawierzchnia: {{ nieruchomosc.nawierzchnia }}</p>
+        <p>Ogrodzenie: {{ nieruchomosc.ogrodzenie }}</p>
+        <p>Zagospodarowanie: {{ nieruchomosc.zagospodarowanie }}</p>
+    {% elif kategoria == 'zabudowana' %}
+        <p>Powierzchnia budynku: {{ nieruchomosc.powierzchnia_budynku }}</p>
+        <p>Liczba kondygnacji: {{ nieruchomosc.liczba_kondygnacji }}</p>
+        <p>Rodzaj budynku: {{ nieruchomosc.rodzaj_budynku }}</p>
+        <p>Rok budowy: {{ nieruchomosc.rok_budowy }}</p>
+    {% elif kategoria == 'lokal' %}
+        <p>Powierzchnia użytkowa lokalu: {{ nieruchomosc.pu }}</p>
+        <p>Rodzaj lokalu: {{ nieruchomosc.rodzaj_lokalu }}</p>
+        <p>Piętro: {{ nieruchomosc.pietro }}</p>
+        <p>Liczba pomieszczeń: {{ nieruchomosc.liczba_pomieszczen }}</p>
     {% endif %}
-    <a href="{% url 'komputery:lista_komputerow' %}" class="btn btn-primary">Powrót do listy</a>
-    <a href="{% url 'komputery:edytuj_komputer' typ komputer.id %}" class="btn btn-warning">Edytuj</a>
-    <a href="{% url 'komputery:usun_komputer' typ komputer.id %}" class="btn btn-danger" onclick="return confirm('Czy na pewno chcesz usunąć ten komputer?');">Usuń</a>
+    <a href="{% url 'nieruchomosci:nieruchomosci_lista' %}" class="btn btn-primary">Wróć</a>
+    <a href="{% url 'nieruchomosci:nieruchomosc_edytuj' kategoria nieruchomosc.id %}" class="btn btn-warning">Edytuj</a>
+    <a href="{% url 'nieruchomosci:nieruchomosc_usun' kategoria nieruchomosc.id %}" class="btn btn-danger" onclick="return confirm('Czy na pewno chcesz usunąć tą nieruchomość?');">Usuń</a>
 {% endblock %}

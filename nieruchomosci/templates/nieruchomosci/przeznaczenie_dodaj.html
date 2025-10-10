@@ -1,11 +1,11 @@
-{% extends 'komputery/base.html' %}
-{% block title %}Dodaj kartę graficzną{% endblock %}
+{% extends 'nieruchomosci/base.html' %}
+{% block title %}Dodaj przeznaczenie{% endblock %}
 {% block content %}
-    <h1>Dodaj kartę graficzną</h1>
+    <h1>Dodaj przeznaczenie</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit" class="btn btn-primary">Zapisz</button>
-        <a href="{% url 'komputery:lista_kart_graficznych' %}" class="btn btn-secondary">Anuluj</a>
+        <a href="{% url 'nieruchomosci:przeznaczenia_lista' %}" class="btn btn-secondary">Anuluj</a>
     </form>
 {% endblock %}

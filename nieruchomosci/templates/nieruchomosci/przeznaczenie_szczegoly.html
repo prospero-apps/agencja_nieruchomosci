@@ -1,13 +1,14 @@
-{% extends 'komputery/base.html' %}
-{% block title %}Szczegóły karty graficznej{% endblock %}
+{% extends 'nieruchomosci/base.html' %}
+{% block title %}Przeznaczenie - Szczegóły{% endblock %}
 {% block content %}
-    <h1>Szczegóły karty graficznej</h1>
+    <h1>Przeznaczenie - Szczegóły</h1>
     <ul>
-        <li>Nazwa: {{ karta_graficzna.nazwa }}</li>
-        <li>Kategoria: {{ karta_graficzna.kategoria }}</li>
-        <li>Pamieć (GB): {{ karta_graficzna.pamiec_GB }}</li>
+        <li>Nazwa: {{ przeznaczenie.nazwa }}</li>
+        <li>Kategoria: {{ przeznaczenie.kategoria }}</li>
+        <li>Symbol: {{ przeznaczenie.symbol }}</li>
+        <li>Opis: {{ przeznaczenie.opis }}</li>
     </ul>
-    <a href="{% url 'komputery:lista_kart_graficznych' %}" class="btn btn-primary">Powrot</a>
-    <a href="{% url 'komputery:edytuj_karte_graficzna' karta_graficzna.id %}" class="btn btn-warning">Edytuj</a>
-    <a href="{% url 'komputery:usun_karte_graficzna' karta_graficzna.id %}" class="btn btn-danger" onclick="return confirm('Czy na pewno chcesz usunąć tę karte graficzna?');">Usuń</a>
+    <a href="{% url 'nieruchomosci:przeznaczenia_lista' %}" class="btn btn-primary">Wróć</a>
+    <a href="{% url 'nieruchomosci:przeznaczenie_edytuj' przeznaczenie.id %}" class="btn btn-warning">Edytuj</a>
+    <a href="{% url 'nieruchomosci:przeznaczenie_usun' przeznaczenie.id %}" class="btn btn-danger" onclick="return confirm('Czy na pewno usunąć to przeznaczenie?');">Usuń</a>
 {% endblock %}

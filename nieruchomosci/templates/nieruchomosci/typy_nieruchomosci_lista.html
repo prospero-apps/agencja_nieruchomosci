@@ -1,30 +1,24 @@
-{% extends 'komputery/base.html' %}
-{% block title %}Lista procesorów{% endblock %}
+{% extends 'nieruchomosci/base.html' %}
+{% block title %}Typy nieruchomości{% endblock %}
 {% block content %}
-    <h1>Lista procesorów</h1>
-    <a href="{% url 'komputery:dodaj_procesor' %}" class="btn btn-success">Dodaj procesor</a>
+    <h1>Typy nieruchomości</h1>
+    <a href="{% url 'nieruchomosci:typ_nieruchomosci_dodaj' %}" class="btn btn-success">Dodaj typ nieruchomości</a>
     <table class="table table-striped">
         <thead>
             <tr>
                 <th scope="col">Nazwa</th>
                 <th scope="col">Kategoria</th>
-                <th scope="col">Podstawka</th>
-                <th scope="col">Rdzenie</th>
-                <th scope="col">Taktowanie MHz</th>
                 <th scope="col"></th>
             </tr>
         </thead>
-        {% for procesor in procesory %}
+        {% for typ_nieruchomosci in typy_nieruchomosci %}
             <tr>
-                <td><a href="{% url 'komputery:szczegoly_procesora' procesor.id %}">{{procesor.nazwa}}</a></td>
-                <td>{{procesor.kategoria}}</td>
-                <td>{{procesor.podstawka}}</td>
-                <td>{{procesor.rdzenie}}</td>
-                <td>{{procesor.taktowanie_MHz}}</td>
+                <td><a href="{% url 'nieruchomosci:typ_nieruchomosci_szczegoly' typ_nieruchomosci.id %}">{{typ_nieruchomosci.nazwa}}</a></td>         
+                <td>{{typ_nieruchomosci.kategoria}}</td>       
                 <td>
-                    <a href="{% url 'komputery:szczegoly_procesora' procesor.id %}" class="btn btn-primary btn-sm">Szczegóły</a>
-                    <a href="{% url 'komputery:edytuj_procesor' procesor.id %}" class="btn btn-warning btn-sm">Edytuj</a>
-                    <a href="{% url 'komputery:usun_procesor' procesor.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Czy na pewno chcesz usunąć ten procesor?');">Usuń</a>
+                    <a href="{% url 'nieruchomosci:typ_nieruchomosci_szczegoly' typ_nieruchomosci.id %}" class="btn btn-primary btn-sm">Szczegóły</a>
+                    <a href="{% url 'nieruchomosci:typ_nieruchomosci_edytuj' typ_nieruchomosci.id %}" class="btn btn-warning btn-sm">Edytuj</a>
+                    <a href="{% url 'nieruchomosci:typ_nieruchomosci_usun' typ_nieruchomosci.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Czy na pewno usunąć ten typ nieruchomości?');">Usuń</a>
                 </td>
             </tr>
         {% endfor %}

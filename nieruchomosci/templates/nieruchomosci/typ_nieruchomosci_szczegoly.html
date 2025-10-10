@@ -1,15 +1,12 @@
-{% extends 'komputery/base.html' %}
-{% block title %}Szczegóły procesora{% endblock %}
+{% extends 'nieruchomosci/base.html' %}
+{% block title %}Typ Nieruchomości - Szczegóły{% endblock %}
 {% block content %}
-    <h1>Szczegóły procesora</h1>
+    <h1>Typ Nieruchomości - Szczegóły</h1>
     <ul>
-        <li>Nazwa: {{ procesor.nazwa }}</li>
-        <li>Kategoria: {{ procesor.kategoria }}</li>
-        <li>Podstawka: {{ procesor.podstawka }}</li>
-        <li>Rdzenie: {{ procesor.rdzenie }}</li>
-        <li>Taktowanie MHz: {{ procesor.taktowanie_MHz }}</li>
+        <li>Nazwa: {{ typ_nieruchomosci.nazwa }}</li>
+        <li>Kategoria: {{ typ_nieruchomosci.kategoria }}</li>
     </ul>
-    <a href="{% url 'komputery:lista_procesorow' %}" class="btn btn-primary">Powrot</a>
-    <a href="{% url 'komputery:edytuj_procesor' procesor.id %}" class="btn btn-warning">Edytuj</a>
-    <a href="{% url 'komputery:usun_procesor' procesor.id %}" class="btn btn-danger onclick="return confirm('Czy na pewno chcesz usunąć ten procesor?');">Usuń</a>
+    <a href="{% url 'nieruchomosci:typy_nieruchomosci_lista' %}" class="btn btn-primary">Wróć</a>
+    <a href="{% url 'nieruchomosci:typ_nieruchomosci_edytuj' typ_nieruchomosci.id %}" class="btn btn-warning">Edytuj</a>
+    <a href="{% url 'nieruchomosci:typ_nieruchomosci_usun' typ_nieruchomosci.id %}" class="btn btn-danger onclick="return confirm('Czy na pewno usunąć ten typ nieruchomości?');">Usuń</a>
 {% endblock %}

@@ -1,0 +1,20 @@
+.form-container {
+    margin: 0 auto;
+}
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.btn-custom {
+    background-color: #28a745;
+    color: white;
+}
+.btn-margin {
+    margin-right: 0.5rem;
+}
+
+/* form {
+    justify-content: space-evenly;
+    display: grid;
+    gap: 5rem; /* adds space between fields */
+    max-width: 600px; /* optional: limits form width */
+} */
